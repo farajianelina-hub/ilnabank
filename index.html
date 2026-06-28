@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ilna Bank</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+}
+
+.header {
+  padding: 18px;
+  text-align: center;
+  font-size: 24px;
+  background: rgba(0,0,0,0.3);
+}
+
+.card {
+  max-width: 420px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.06);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.login-btn { background: #3b82f6; color: white; }
+.deposit { background: #22c55e; color: white; }
+.withdraw { background: #ef4444; color: white; }
+
+.hidden { display: none; }
+
+.balance {
+  font-size: 24px;
+  text-align: center;
+  margin: 15px 0;
+  color: #38bdf8;
+}
+
+.history {
+  font-size: 13px;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🏦 Ilna Digital Bank</div>
+
+<div class="card">
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <h2>Login</h2>
+  <input id="user" placeholder="Username">
+  <input id="pass" type="password" placeholder="Password">
+  <button class="login-btn" onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+  <div class="balance" id="balance">💰 $0</div>
+
+  <input id="amount" type="number" placeholder="Enter amount">
+
+  <button class="deposit" onclick="deposit()">Deposit</button>
+  <button class="withdraw" onclick="withdraw()">Withdraw</button>
+
+  <h3>History</h3>
+  <div id="history"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let balance = 1000;
+
+function login() {
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if (u && p) {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    update();
+    alert("Welcome " + u + " 👋");
+  } else {
+    alert("Fill all fields!");
+  }
+}
+
+function update() {
+  document.getElementById("balance").innerText = "💰 Balance: $" + balance;
+}
+
+function deposit() {
+  let amt = Number(document.getElementById("amount").value);
+  if (amt > 0) {
+    balance += amt;
+    log("Deposited +" + amt);
+    update();
+  }
+}
+
+function withdraw() {
+  let amt = Number(document.getElementById("amount").value);
+  if (amt > 0 && amt <= balance) {
+    balance -= amt;
+    log("Withdraw -" + amt);
+    update();
+  } else {
+    alert("Not enough balance!");
+  }
+}
+
+function log(text) {
+  document.getElementById("history").innerHTML += "<div>• " + text + "</div>";
+}
+
+</script>
+
+</body>
+</html>
